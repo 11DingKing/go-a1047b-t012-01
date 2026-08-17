@@ -47,7 +47,7 @@ func (wk *Worker) TickDepositRelease() int {
 		if !ok {
 			continue
 		}
-		if !now.Before(gate.Add(DepositReleaseWindow)) {
+		if !now.Before(gate.Add(-DepositReleaseWindow)) {
 			queue = append(queue, pending{v.ID})
 		}
 	}
