@@ -47,7 +47,9 @@ func (wk *Worker) TickDepositRelease() int {
 		if !ok {
 			continue
 		}
-		if !now.Before(gate.Add(DepositReleaseWindow)) {
+		// Release threshold is gate - 72h: once at most DepositReleaseWindow
+		// remains before the gate opens, unpaid bookings become eligible.
+		if !now.Before(gate.Add(-DepositReleaseWindow)) {
 			queue = append(queue, pending{v.ID})
 		}
 	}
